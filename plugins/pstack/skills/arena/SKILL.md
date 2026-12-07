@@ -16,7 +16,7 @@ Every candidate gets the same prompt, so the prompt is the contract.
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
-3. Pick the runners from the `arena runners` line in `~/.claude/rules/pstack-models.md`, by default `fable-high`, `opus-high`, and `sonnet-high`. An `auto` or `inherit-parent` entry is the parent model, so omit `model` and spawn `general-purpose`. If the Agent tool rejects a slug, use the nearest valid slug of the same family or drop the seat, keep at least two runners, and say so. Families go by model alias: `fable-*`, `opus-*`, `sonnet-*`, `haiku-*`. Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive. Pick each subagent's reasoning level per the Subagents section of the **poteto-mode** skill.
+3. Pick the runners from the `arena runners` line in `~/.claude/rules/pstack-models.md`, by default `fable-high`, `opus-high`, and `sonnet-xhigh`. An `auto` or `inherit-parent` entry is the parent model, so omit `model` and spawn `general-purpose`. If the Agent tool rejects a slug, use the nearest valid slug of the same family or drop the seat, keep at least two runners, and say so. Families go by model alias: `fable-*`, `opus-*`, `sonnet-*`, `haiku-*`. Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive. Pick each subagent's reasoning level per the Subagents section of the **poteto-mode** skill.
 4. Give each candidate its own output location (a git worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`), per the **separate-before-serializing-shared-state** principle skill.
 
 ## Phase B: Fan out
@@ -27,7 +27,7 @@ If a candidate produces no output, proceed with N-1 and note the dropout.
 
 ## Phase C: Cross-judge
 
-After all Phase B candidates complete, spawn one judge, with a brief that says not to edit files, from the `arena cross-judge pool` line in `~/.claude/rules/pstack-models.md`, by default `opus-high`, `sonnet-high`. The judge never runs on the parent's model, so use the first entry on another model. An `auto` or `inherit-parent` entry is the parent model. If you do not know the parent's model, use the first real slug and say that the model check did not run. If the Agent tool rejects a slug, use the nearest valid slug of the same family, then the next such entry, or skip the judge, and say so. While you read in Phase D, the judge scores each candidate, by path label, on each rubric criterion and recommends a base.
+After all Phase B candidates complete, spawn one judge, with a brief that says not to edit files, from the `arena cross-judge pool` line in `~/.claude/rules/pstack-models.md`, by default `opus-high`, `sonnet-xhigh`. The judge never runs on the parent's model, so use the first entry on another model. An `auto` or `inherit-parent` entry is the parent model. If you do not know the parent's model, use the first real slug and say that the model check did not run. If the Agent tool rejects a slug, use the nearest valid slug of the same family, then the next such entry, or skip the judge, and say so. While you read in Phase D, the judge scores each candidate, by path label, on each rubric criterion and recommends a base.
 
 ## Phase D: Pick a base
 

@@ -4,8 +4,8 @@ This plugin is generated from upstream by `node scripts/vendor.mjs build pstack`
 The pristine upstream copy and every change below live in [`vendor/pstack/`](../../vendor/pstack).
 
 - Source: https://github.com/cursor/plugins/tree/main/pstack
-- Commit: [`93b916d4a1e806507e22f4716b352fa91f2b227e`](https://github.com/cursor/plugins/tree/93b916d4a1e806507e22f4716b352fa91f2b227e/pstack) (2026-11-16)
-- Upstream version: 0.15.43
+- Commit: [`dc596cc050ee187d0a3d67360e764e4c8238f543`](https://github.com/cursor/plugins/tree/dc596cc050ee187d0a3d67360e764e4c8238f543/pstack) (2026-12-03)
+- Upstream version: 0.15.51
 - License: kept unchanged in [`LICENSE`](LICENSE).
 
 ## Dropped from upstream
@@ -24,7 +24,7 @@ Applied in order to `skills/**` and `agents/**` unless a rule names other files.
 | --- | --- | --- |
 | `model-families` | 1 in 1 file | Cursor groups slugs by vendor prefix. Claude Code models group by alias. |
 | `agent-model` | 1 in 1 file | A subagent's frontmatter takes `model` and `effort` as separate fields, and a Cursor slug in `model` would reach the API. |
-| `model-gemini` | 7 in 3 files | Gemini is not available in Claude Code. Sonnet takes its seat, so a three-model panel keeps three models. |
+| `model-gemini` | 14 in 3 files | Gemini is not available in Claude Code. Sonnet takes its seat, so a three-model panel keeps three models. |
 | `model-claude` | 33 in 10 files | `claude-opus-5-5-xhigh-fast` becomes `opus-xhigh`: the Agent tool's `model` alias, then its `effort`. Claude Code has no per-subagent fast mode, so `-fast` goes. |
 | `model-notation` | 5 in 5 files | Skills that read model roles say how a `<model>-<effort>` value maps onto the Agent tool, so each skill works when run on its own. |
 | `models-rule-path` | 8 in 5 files | Claude Code loads every `~/.claude/rules/*.md` file into each session, so the model rule lives there. It never reads `.mdc` files. |
@@ -33,13 +33,13 @@ Applied in order to `skills/**` and `agents/**` unless a rule names other files.
 | `readonly-true` | 1 in 1 file | The Agent tool has no `readonly` parameter, so read-only subagents are told not to edit. |
 | `readonly-false` | 2 in 2 files | The Agent tool has no `readonly` parameter, and every Claude Code subagent keeps the session's MCP servers, so Cursor's MCP warnings go. |
 | `readonly-judge` | 1 in 1 file | The Agent tool has no `readonly` parameter, so the arena judge is told not to edit. |
-| `other-vendor` | 4 in 3 files | Every Claude Code model comes from one vendor, so a second opinion or a judge runs on another model. |
+| `other-vendor` | 6 in 5 files | Every Claude Code model comes from one vendor, so a second opinion or a judge runs on another model. |
 | `general-purpose` | 6 in 6 files | Cursor's `generalPurpose` subagent is Claude Code's built-in `general-purpose`. |
 | `plugin-agents` | 3 in 3 files | Claude Code scopes plugin agents by plugin name. |
 | `agent-background` | 1 in 1 file | Claude Code's subagent frontmatter field is `background`. |
 | `loop-command` | 2 in 2 files | Claude Code bundles its own `/loop` command. |
 | `cloud-agent-workers` | 2 in 2 files | Claude Code has no Cursor cloud agents. A subagent in its own worktree is the nearest equivalent. |
-| `claude-dirs` | 14 in 5 files | Skills, plugins, and plugin manifests live under `.claude` in Claude Code. |
+| `claude-dirs` | 16 in 6 files | Skills, rules, plugins, and plugin manifests live under `.claude` in Claude Code. |
 | `claude-worktrees` | 1 in 1 file | Claude Code puts the worktrees it creates in `<repo>/.claude/worktrees/<name>`. |
 | `transcripts-dir` | 4 in 4 files | Cursor's system prompt names the workspace's `agent-transcripts/` directory. Claude Code's does not, so the skills spell out where Claude Code keeps transcripts. |
 | `transcripts-paths` | 4 in 4 files | Claude Code keeps transcripts in `~/.claude/projects/<project>/`, with no `agent-transcripts/` folder. |
@@ -65,9 +65,11 @@ under, so this one paragraph reaches all of them.
 Claude Code has no models API, so setup-pstack reads the Agent tool's
 `model` and `effort` values and treats each pair as a slug. Claude Code
 loads every `~/.claude/rules/*.md` file into each session and needs no
-frontmatter, so the Cursor `alwaysApply` header goes. Fast slugs and
-Gemini's ceiling do not exist here, so the budget ladder only moves the
-last token. Older rules from this build hold Sonnet where upstream held
+frontmatter, so the Cursor `alwaysApply` header goes. Fast slugs do not
+exist here, so the budget ladder only moves the last token. Sonnet holds
+the Gemini panel seat, so the seat's old default and its own budget
+target are written for Sonnet, and no other Gemini model was ever a
+default here. Older rules from this build hold Sonnet where upstream held
 Grok and never had a `# defaults: 2` form, so the migration step looks
 for `sonnet-*` and drops the Gemini pool case. The judge pool is checked
 by model, since every model here is one vendor. The rule's comments say
