@@ -1,7 +1,7 @@
 ---
 name: reframe
 description: >-
-  Teach the established terms and prior art for something the user is building but cannot name, then rewrite their description with those terms. Use when the user says they don't know what something is called, asks for the term, jargon, or prior art for what they are building, or says they are struggling to describe it. Not for a request that is merely vague.
+  Teach the established terms for something the user is building but cannot name, then rewrite their description with those terms. Use when the user says they don't know what something is called, or asks for the name, term, or jargon for what they are building. Not for a request that is merely vague, or for prior art on something the user can already name.
 ---
 
 # Reframe
