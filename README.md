@@ -44,8 +44,8 @@ For skills-only hosts such as T3 Code (which links `~/.gemini/config/skills/` an
 
 | Area | Skills and agents | What you get |
 | --- | --- | --- |
-| Engineering method | `engineering-principles`, `debugging`, `performance`, `refactoring`, `prototyping` | 22 principles indexed by the situation each applies to, and playbooks that apply them to whole tasks |
-| Planning | `implementation-workflow`, `decision-interview` | Substantial work agreed with the user as an outcome-level contract, with the user's decisions settled one question at a time |
+| Engineering method | `engineering-principles`, `debugging`, `performance`, `refactoring`, `prototyping`, `no-prose` | 22 principles indexed by the situation each applies to, playbooks that apply them to whole tasks, and an audit that replaces agent-facing prose with checks |
+| Planning | `implementation-workflow`, `decision-interview`, `reframe` | Substantial work agreed with the user as an outcome-level contract, with the user's decisions settled one question at a time, and the established terms for a problem the user cannot yet name |
 | Review | `code-review`, `code-shape`, and the `code-reviewer`, `review-critic`, and `shape-reviewer` agents | Independent and adversarial review, findings verified and risk-scored before anyone acts on them, and a separate pass for module size and dead weight |
 | Git | `git-workflows`, `researching-github-repositories` | Commits, history rewrites, pull requests, and stacked reviews with clear rules for what needs the user's authorization, and read-only research of upstream repositories |
 | Visualize | `show-me` | A quick sketch, table, or rendered diagram of the topic at hand |
@@ -57,9 +57,10 @@ and how kstack differs from pstack.
 
 - **Planning, review, Git, and research** are kstack's own. They began as standalone skills and have been reshaped
   through regular use.
-- **The engineering principles and the debugging, performance, refactoring, and prototyping playbooks** are adapted
-  from pstack. kstack keeps the method and leaves out pstack's orchestration layer: its router skill, model and effort
-  routing, subagent rules, and reply format. Claude Code decides how to use its own harness.
+- **The engineering principles, the debugging, performance, refactoring, and prototyping playbooks, and the
+  `no-prose` and `reframe` skills** are adapted from pstack. kstack keeps the method and leaves out pstack's
+  orchestration layer: its router skill, model and effort routing, subagent rules, and reply format. Claude Code
+  decides how to use its own harness.
 - **`show-me`** is adapted from HumanLayer's
   [show-me](https://github.com/humanlayer/skills/tree/main/plugins/show-me) skill.
 
