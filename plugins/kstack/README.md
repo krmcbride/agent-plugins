@@ -18,9 +18,11 @@ reply-style rules, and the scripts behind them. Claude Code decides how to use i
 | `kstack:debugging` | Reproduce, root-cause, fix, and verify a defect, or diagnose a runtime symptom or captured profile |
 | `kstack:performance` | Baseline, find the limiter, and keep or revert each change; includes a sustained improvement loop and a benchmark checklist |
 | `kstack:refactoring` | Pin behavior, subtract, reshape in small passing steps, and prove the behavior unchanged |
+| `kstack:no-prose` | Audit agent-facing prose: delete what restates code, replace enforceable rules with checks, and keep only the judgment a check cannot hold |
 | `kstack:prototyping` | Settle a design or behavioral question with a throwaway sketch instead of asking |
 | `kstack:implementation-workflow` | Plan substantial work with the user as an outcome-level contract, execute it through the harness, and verify the result |
 | `kstack:decision-interview` | Separate discoverable facts from user-owned decisions and settle the decisions one question at a time |
+| `kstack:reframe` | Teach the established terms and prior art for something the user is building but cannot name, with every citation checked, and rewrite their description with them |
 
 ### Review
 
@@ -45,7 +47,7 @@ reply-style rules, and the scripts behind them. Claude Code decides how to use i
 | --- | --- |
 | `kstack:show-me` | Explain the current topic with the smallest view that makes the point: a code-shape sketch, tree, table, rendered Mermaid diagram, or throwaway HTML page |
 
-Claude can invoke every skill except `show-me` from its description. The principles skill lists every principle in
+Claude can invoke every skill except `show-me` and `no-prose` from its description. The principles skill lists every principle in
 one short index and loads a reference only when it applies, so the 22 principles cost one entry in the skill list. Its
 description asks to be loaded before production code is written or changed, and `implementation-workflow` loads it when
 execution starts. Skills that depend on a description alone load unreliably, so to make sure the principles shape a
@@ -146,13 +148,21 @@ being kept or published.
   skills that kstack does not include.
 - The `tdd` skill and the runtime and trace forensics playbooks are folded into `debugging`; `benchmark-checklist`
   and the hillclimb playbook are folded into `performance`.
+- `no-prose` keeps pstack's inventory and its enforce-first, then delete step, and points at kstack's Encode Lessons
+  in Structure reference. Its ablation is opt-in and smaller: an unmodified control against a copy with the text
+  removed, a prune rule written down first, and deterministic checks before any judge, with no fixed arm or
+  replicate counts and no cross-vendor judge. It does not depend on pstack's Eval playbook, which kstack leaves out.
+- `reframe` keeps pstack's body. pstack's runs only as a command; kstack's can be invoked by Claude, so its
+  description is limited to a user who lacks the name for something, and it leaves a merely vague request to
+  `decision-interview`.
 
 `implementation-workflow` and `decision-interview` are not from pstack. They take the place of pstack's
 `figure-it-out` and multi-phase plan playbooks: the user owns consequential decisions and checks an outcome-level
 contract, and no tracker or decision log runs beside the harness. The review and Git skills are not from pstack either.
 
 kstack is written here, not generated from `vendor/`. The pstack-derived skills were adapted from pstack at upstream commit
-`93b916d4a1e806507e22f4716b352fa91f2b227e` (version 0.15.43). To find upstream changes worth porting, diff the
+`93b916d4a1e806507e22f4716b352fa91f2b227e` (version 0.15.43), except `no-prose` and `reframe`, which were adapted at
+`dc596cc050ee187d0a3d67360e764e4c8238f543` (version 0.15.51). To find upstream changes worth porting, diff the
 matching principle or playbook files in `vendor/pstack/upstream/skills/` from that commit to the current pin.
 
 ## Install
