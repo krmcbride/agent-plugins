@@ -32,7 +32,7 @@ The audit ends here unless step 3 applies. Report what was deleted, each new che
 
 ## 3. Ablate the surviving prose, only when warranted
 
-Run this step only when the user asks for it or a large amount of prose survives step 2, and say what it will run before starting. It measures whether agents do real work any worse without the text.
+Run this step only when the user asks for it or a large amount of prose survives step 2, and say what it will run before starting. It measures whether agents do real work any worse without the text. Hold its result to [Explain the Number](../engineering-principles/references/explain-the-number.md).
 
 1. Pick one or two real tasks from the repository that the prose is meant to help, each with a deterministic check: a test, probe, or script that passes or fails.
 2. Before any run, write down the tasks, the checks, and the prune rule, such as "delete the text unless the runs that had it pass more checks than the runs without it".
