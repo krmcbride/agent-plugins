@@ -44,7 +44,7 @@ export const rules = [
   {
     id: "model-gemini",
     why: "Gemini is not available in Claude Code. Sonnet takes its seat, so a three-model panel keeps three models.",
-    find: /\bgemini-4-carbon-(low|medium|high|xhigh|max)\b/g,
+    find: /\bgemini-4-neon-(low|medium|high|xhigh|max)\b/g,
     replace: "sonnet-$1",
   },
   {
@@ -102,9 +102,11 @@ export const rules = [
   {
     id: "other-vendor",
     why: "Every Claude Code model comes from one vendor, so a second opinion or a judge runs on another model.",
-    find: /on another vendor's model|The judge is never from the parent's vendor, and Fable counts as Claude for that check, so use the first entry from another vendor\.|the vendor check did not run/g,
+    find: /on another vendor's model|The judge is never from the parent's vendor, and Fable counts as Claude for that check, so use the first entry from another vendor\.|the vendor check did not run|from a vendor other than yours|a separate judge model from another vendor/g,
     replace: (match) =>
       match.startsWith("on another") ? "on another model"
+      : match.startsWith("from a vendor") ? "on a model other than yours"
+      : match.startsWith("a separate") ? "a separate judge on another model"
       : match.startsWith("The judge") ? "The judge never runs on the parent's model, so use the first entry on another model."
       : "the model check did not run",
   },
@@ -144,8 +146,8 @@ export const rules = [
   // Paths.
   {
     id: "claude-dirs",
-    why: "Skills, plugins, and plugin manifests live under `.claude` in Claude Code.",
-    find: /\.cursor\/(skills|plugins)\/|\.cursor-plugin\/plugin\.json/g,
+    why: "Skills, rules, plugins, and plugin manifests live under `.claude` in Claude Code.",
+    find: /\.cursor\/(skills|rules|plugins)\/|\.cursor-plugin\/plugin\.json/g,
     replace: (match) => match.replace("cursor", "claude"),
   },
   {
