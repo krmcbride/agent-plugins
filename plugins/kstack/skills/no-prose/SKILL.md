@@ -36,7 +36,7 @@ Run this step only when the user asks for it or a large amount of prose survives
 2. Before any run, write down the tasks, the checks, and the prune rule, such as "delete the text unless the runs that had it pass more checks than the runs without it".
 3. Run each task in fresh sessions from clean checkouts that differ only in the text under test: an unmodified control, and a copy with the text removed. No run may see another run's branch, history, or output.
 4. Scale the design to the change. A paragraph needs one task and one pair of runs. Repeat runs only when one result could flip the verdict, and call a gap inside the spread between repeats inconclusive.
-5. Grade with the deterministic checks first. Add a judge only for a quality no check can score, and give it the outputs with branch names, commit ids, and agent notes stripped, so it cannot tell which run had the text.
+5. Grade with the deterministic checks first. Add a judge only for a quality no check can score: a fresh session given just the outputs and a short rubric, with branch names, commit ids, and agent notes stripped so it cannot tell which run had the text. This is scoring, not a code review.
 6. Read each run's transcript. Confirm which files it opened and that it read nothing from another run. Text that loads on demand and that no control run opened was not tested by these tasks, so report it instead of scoring it.
 
 Then apply the rule as written. Delete the text that failed it, and never argue for text that missed the bar. Turn a failure that recurred across runs into a test, type, or lint, not new prose. Report the tasks, the rule, each run's results, any text never opened, and what was deleted.
