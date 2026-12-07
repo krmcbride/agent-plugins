@@ -14,9 +14,11 @@ It carries the same engineering method, review protocol, Git workflows, and visu
 | `debugging` | Reproduce, root-cause, fix, and verify a defect, or diagnose a runtime symptom or captured profile |
 | `performance` | Baseline, find the limiter, and keep or revert each change; includes a sustained loop and benchmark checklist |
 | `refactoring` | Pin behavior, subtract, reshape in small passing steps, and prove behavior unchanged |
+| `no-prose` | Runs via `/no-prose` (`disable-model-invocation: true`) to audit agent-facing prose: delete what restates code, replace enforceable rules with checks, and keep only the judgment a check cannot hold |
 | `prototyping` | Settle a design or behavioral question with a throwaway sketch instead of asking |
 | `implementation-workflow` | Plan substantial work as an outcome-level contract, execute through Antigravity's subagent and workflow primitives, and verify the result |
 | `decision-interview` | Separate discoverable facts from user-owned decisions and settle them one question at a time via `ask_question` |
+| `reframe` | Teach the established terms and prior art for something the user is building but cannot name, with every citation checked, and rewrite their description with them |
 
 ### Review
 
