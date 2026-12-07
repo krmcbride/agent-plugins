@@ -17,4 +17,4 @@ If their description could name more than one problem, first list the two or thr
 3. Name what they didn't mention but should care about.
 4. Rewrite their description with the new words.
 
-Open every link and confirm it uses the term that way. Cut any citation you can't confirm. If you cannot open links in this session, say so and give the terms without citations instead of citing from memory. No padding.
+Open every link and confirm it uses the term that way. Reading the linked page is enough; do not clone a repository to confirm a term. Cut any citation you can't confirm. If you cannot open links in this session, say so and give the terms without citations instead of citing from memory. No padding.
