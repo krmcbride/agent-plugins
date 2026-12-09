@@ -1,14 +1,13 @@
 ---
 name: reframe
 description: >-
-  Teach the established terms for something the user is building but cannot name, then rewrite their description with those terms. Use when the user says they don't know what something is called, or asks for the name, term, or jargon for what they are building. Not for a request that is merely vague, or for prior art on something the user can already name.
+  Teach the established terms for something the user is building but cannot name: ranked terms with checked citations, neighboring fields that solved the same problem under other names, and their description rewritten with those terms.
+disable-model-invocation: true
 ---
 
 # Reframe
 
-Teach the user the expert words for what they are building. Start from their own files, code, and description, not a summary.
-
-Use this only when the user is missing the name for something. A request that is merely vague or underspecified is not one: `decision-interview` settles what the user wants.
+The user ran this command to learn the expert words for what they are building. Start from their own files, code, and description, not a summary.
 
 If their description could name more than one problem, first list the two or three problems it could be, each with the one term that names it and the sign that would tell it apart from the others. Then teach the words for the most likely one and say why you picked it.
 
