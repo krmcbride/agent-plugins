@@ -18,7 +18,7 @@ It carries the same engineering method, review protocol, Git workflows, and visu
 | `prototyping` | Settle a design or behavioral question with a throwaway sketch instead of asking |
 | `implementation-workflow` | Plan substantial work as an outcome-level contract, execute through Antigravity's subagent and workflow primitives, and verify the result |
 | `decision-interview` | Separate discoverable facts from user-owned decisions and settle them one question at a time via `ask_question` |
-| `reframe` | Teach the established terms and prior art for something the user is building but cannot name, with every citation checked, and rewrite their description with them |
+| `reframe` | Runs via `/reframe` (`disable-model-invocation: true`) to teach the established terms and prior art for something the user is building but cannot name, with every citation checked, and rewrite their description with them |
 
 ### Review
 

@@ -47,7 +47,7 @@ reply-style rules, and the scripts behind them. Claude Code decides how to use i
 | --- | --- |
 | `kstack:show-me` | Explain the current topic with the smallest view that makes the point: a code-shape sketch, tree, table, rendered Mermaid diagram, or throwaway HTML page |
 
-Claude can invoke every skill except `show-me` and `no-prose` from its description. The principles skill lists every principle in
+Claude can invoke every skill except `show-me`, `no-prose`, and `reframe` from its description. The principles skill lists every principle in
 one short index and loads a reference only when it applies, so the 22 principles cost one entry in the skill list. Its
 description asks to be loaded before production code is written or changed, and `implementation-workflow` loads it when
 execution starts. Skills that depend on a description alone load unreliably, so to make sure the principles shape a
@@ -152,9 +152,9 @@ being kept or published.
   in Structure reference. Its ablation is opt-in and smaller: an unmodified control against a copy with the text
   removed, a prune rule written down first, and deterministic checks before any judge, with no fixed arm or
   replicate counts and no cross-vendor judge. It does not depend on pstack's Eval playbook, which kstack leaves out.
-- `reframe` keeps pstack's body. pstack's runs only as a command; kstack's can be invoked by Claude, so its
-  description is limited to a user who lacks the name for something, and it leaves a merely vague request to
-  `decision-interview`.
+- `reframe` keeps pstack's body and, like pstack's, runs only as a command. It adds that reading the linked page is
+  enough to confirm a citation, that terms go uncited when links cannot be opened, and that it stops after the
+  rewrite.
 
 `implementation-workflow` and `decision-interview` are not from pstack. They take the place of pstack's
 `figure-it-out` and multi-phase plan playbooks: the user owns consequential decisions and checks an outcome-level
