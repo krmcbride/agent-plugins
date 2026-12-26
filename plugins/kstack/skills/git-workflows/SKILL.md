@@ -24,10 +24,29 @@ Read local branch names from Git immediately before publishing. Tools may rename
 
 Create a branch from a remote-tracking branch with `git switch --no-track -c <branch> <remote>/<base>`; publication does not need upstream tracking. Sandboxes may keep repository Git configuration and hooks read-only. When a Git or provider command fails writing them, report the command and error and let the user run it rather than working around the refusal.
 
-## Load the selected workflow
+## Create a commit
 
-- **New commit:** read [creating commits](references/creating-commits.md) and [message guidelines](references/commit-message-guidelines.md).
-- **GitHub pull request:** read [GitHub pull requests](references/github-pull-requests.md). Also read [stacked pull requests](references/github-stacked-prs.md) for a gh stack chain, and the commit references before creating a commit.
+Choose one coherent unit from the intended diff and current staging. Stage explicit paths or hunks; preserve unrelated work, including existing staging. Inspect the complete staged diff before committing.
+
+Run relevant project checks, reusing still-applicable results for this change. Draft the message as described below. Use `-m` only for a subject-only message. For a message with a body, write it to a temporary file, wrap the body by hand or with `fmt -w 72` on the body alone, and commit with `-F`. Never pass a body with `-m`: git stores the message exactly as given, so the body stays unwrapped. Create a new commit rather than amending an existing one, unless the change belongs in a commit you created in this session and have not pushed.
+
+Verify the resulting commit's diff and message and the remaining index and worktree. Report the commit and any intentionally uncommitted work. If creation fails, preserve the index and worktree for recovery.
+
+### Write the message
+
+Follow the project's established style. Otherwise use Conventional Commits (`type(scope): description`) when semantic categories serve release tooling, or a subsystem subject (`area[/subarea]: description`) when ownership is more useful, as in infrastructure and dotfiles repositories.
+
+Style governs how a message is written, not who it credits. Add a trailer that names an author, co-author, signer, reviewer, or agent only when the user asks for it, the harness supplies the line, or the project's contribution rules require it of every commit, never because earlier commits carry one.
+
+Use an imperative subject, lowercase after the colon, without a final period; aim for about 72 characters. Choose a stable subsystem rather than a filename.
+
+Scale the body to the change: omit it for a self-explanatory subject, otherwise explain motivation, behavior, and consequences in one sentence or a few short paragraphs. Wrap body lines at 72 characters; this wrap applies to commit messages only, not to pull or merge request text. Avoid repeating the diff.
+
+Describe the exact change represented by each commit. For a series, derive each message from that commit's own diff, without describing later phases or combining distinct commits into an aggregate explanation.
+
+## Load pull request guidance
+
+For a GitHub pull request, read [GitHub pull requests](references/github-pull-requests.md). Also read [stacked pull requests](references/github-stacked-prs.md) for a gh stack chain.
 
 ## Verify and stop at the authorized boundary
 

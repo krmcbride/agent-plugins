@@ -38,7 +38,7 @@ reply-style rules, and the scripts behind them. Claude Code decides how to use i
 
 | Skill | What it does |
 | --- | --- |
-| `kstack:git-workflows` | Commits, history rewrites, branch publication, and GitHub pull requests and `gh stack` chains, each with its own reference loaded on demand |
+| `kstack:git-workflows` | Commits, history rewrites, branch publication, and GitHub pull requests and `gh stack` chains, with the pull request references loaded on demand |
 | `kstack:researching-github-repositories` | Answers questions about GitHub repositories from `gh` metadata or a disposable shallow clone, read-only |
 
 ### Visualize
