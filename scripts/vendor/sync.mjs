@@ -4,7 +4,7 @@
 import { cpSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { git, gitRemote } from "./git.mjs";
+import { git, gitRemote, retrying } from "./git.mjs";
 import { paths, readPin } from "./plugin.mjs";
 import { readTree } from "./tree.mjs";
 
@@ -17,12 +17,16 @@ function resolve(src, rev) {
 }
 
 // Clones the upstream repo into a temporary folder and runs fn with it.
+// The clone has no file contents, so a checkout in it downloads them and can fail as the clone can.
 function withClone(pin, fn) {
   const work = mkdtempSync(join(tmpdir(), "vendor-sync-"));
   try {
     const src = join(work, "src");
     // Only the clone keeps user config. Checkout and log run without it, so autocrlf or a hook cannot change the files.
-    gitRemote(work, "clone", "-q", "--filter=blob:none", "--no-checkout", pin.repo, src);
+    retrying(() => {
+      rmSync(src, { recursive: true, force: true });
+      gitRemote(work, "clone", "-q", "--filter=blob:none", "--no-checkout", pin.repo, src);
+    });
     return fn(src, work);
   } finally {
     rmSync(work, { recursive: true, force: true });
@@ -40,7 +44,7 @@ export function sync(name, ref) {
       console.log(`vendor/${name} is already at ${pin.repo}@${commit.slice(0, 7)} (${ref ?? pin.ref}).`);
       return 0;
     }
-    git(src, "checkout", "-q", commit);
+    retrying(() => git(src, "checkout", "-q", commit));
     // Read everything that can fail before touching vendor/, so a failed sync leaves it as it was.
     const { version } = JSON.parse(readFileSync(join(src, pin.path, "plugin.json"), "utf8"));
     const commitDate = git(src, "log", "-1", "--format=%cs", "--", pin.path).trim();
@@ -74,7 +78,7 @@ export function verify(name) {
   const p = paths(name);
   const pin = readPin(p);
   return withClone(pin, (src) => {
-    git(src, "checkout", "-q", pin.commit);
+    retrying(() => git(src, "checkout", "-q", pin.commit));
     const [want, have] = [readTree(join(src, pin.path)), readTree(p.upstream)];
     const differs = [...new Set([...want.keys(), ...have.keys()])].sort().filter((path) => {
       const [a, b] = [want.get(path), have.get(path)];
