@@ -80,7 +80,7 @@ def bare(name):
     return name.rsplit(":", 1)[-1]
 
 
-def scan(path, usage, references, seen):
+def scan(path, cutoff, usage, references, seen):
     session = path.stem
     with path.open(errors="replace") as lines:
         for line in lines:
@@ -91,6 +91,11 @@ def scan(path, usage, references, seen):
             try:
                 entry = json.loads(line)
             except ValueError:
+                continue
+            # Timestamps are all UTC in one ISO format, so they compare as text.
+            # Undated entries are saved copies of API requests, which repeat
+            # messages the transcript also holds with a date.
+            if (entry.get("timestamp") or "") < cutoff:
                 continue
             for node in walk(entry):
                 if isinstance(node, str):
@@ -135,20 +140,23 @@ def main():
     parser.add_argument("--references", action="store_true", help="list the reference files read")
     args = parser.parse_args()
 
-    cutoff = time.time() - args.days * 86400
-    paths = [p for p in args.root.rglob("*.jsonl") if p.stat().st_mtime >= cutoff]
+    since = time.time() - args.days * 86400
+    cutoff = time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime(since))
+    # A recent file can hold old entries, since a transcript may be resumed or
+    # copied, so this only skips files too old to matter. scan() checks each entry.
+    paths = [p for p in args.root.rglob("*.jsonl") if p.stat().st_mtime >= since]
     usage = defaultdict(lambda: {"loaded": 0, "slash": 0, "references": 0, "sessions": set(), "names": set()})
     references = Counter()
     seen = set()
     for path in paths:
-        scan(path, usage, references, seen)
+        scan(path, cutoff, usage, references, seen)
 
     rows = {
         name: row
         for name, row in usage.items()
         if any(args.match in full for full in row["names"]) and (row["loaded"] or row["references"] or ":" in "".join(row["names"]))
     }
-    print(f"{len(paths)} transcripts changed in the last {args.days:g} days under {args.root}\n")
+    print(f"Skill use in the last {args.days:g} days, from {len(paths)} transcripts under {args.root}\n")
     if not rows:
         print("No skill use found.")
         return
