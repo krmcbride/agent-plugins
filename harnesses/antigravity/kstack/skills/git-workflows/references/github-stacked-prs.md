@@ -12,7 +12,7 @@ Use installed `gh stack <command> --help` for syntax and noninteractive options.
 
 `gh stack init --base <trunk> <bottom> <next>` adopts existing branches in bottom-to-top order. Missing branches start at the trunk or previous layer, not detached `HEAD`: place branch pointers at intended review boundaries before adopting detached work. Initialization also tries to enable repository `rerere`, and continues if that config write is refused.
 
-Add dependent layers from the current top with `gh stack add <branch>`, using [normal commits](creating-commits.md) for their content. Uncommitted changes carry onto the new branch; choose their layer deliberately instead of using combined stage-all/commit shortcuts.
+Add dependent layers from the current top with `gh stack add <branch>`, using normal commits, as the entrypoint describes, for their content. Uncommitted changes carry onto the new branch; choose their layer deliberately instead of using combined stage-all/commit shortcuts.
 
 After a lower-layer fix, cascade the authorized rewrite upward with `gh stack rebase --upstack`. Use `--no-trunk` when only inter-layer rebasing is intended. Rewriting locally and publishing rewritten branches remain separate scopes.
 

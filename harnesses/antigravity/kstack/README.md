@@ -34,7 +34,7 @@ It carries the same engineering method, review protocol, Git workflows, and visu
 
 | Skill | What it does |
 | --- | --- |
-| `git-workflows` | Commits, history rewrites, branch publication, GitHub pull requests, and `gh stack` chains, each loaded on demand |
+| `git-workflows` | Commits, history rewrites, branch publication, GitHub pull requests, and `gh stack` chains, with the pull request references loaded on demand |
 | `researching-github-repositories` | Answers questions about GitHub repositories from `gh` metadata or a disposable shallow clone, read-only |
 
 ### Visualize
